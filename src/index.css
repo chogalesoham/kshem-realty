@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy-950: #071526;
+  --color-navy-900: #0B1F3A;
+  --color-navy-800: #122B4D;
+  --color-navy-700: #1B3B66;
+
+  --color-gold-600: #A87D1D;
+  --color-gold-500: #C99A2E;
+  --color-gold-400: #DFB54B;
+  --color-gold-100: #FAF3E0;
+
+  --color-teal-800: #095868;
+  --color-teal-700: #0C6E81;
+  --color-teal-600: #12839A;
+  --color-teal-100: #E6F3F6;
+
+  --color-slate-surface: #F6F8FA;
+  --color-slate-line: #E2E8F0;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 84px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth cinematic Ken Burns loop for full-screen architectural hero reel */
+@keyframes kenBurnsZoomIn {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.1) translate3d(-1.5%, -1%, 0);
+  }
+}
+
+@keyframes kenBurnsPanRight {
+  0% {
+    transform: scale(1.08) translate3d(-1.5%, 0, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(1.5%, -1%, 0);
+  }
+}
+
+@keyframes kenBurnsSlowRise {
+  0% {
+    transform: scale(1.04) translate3d(0, 1.5%, 0);
+  }
+  100% {
+    transform: scale(1.12) translate3d(0, -1.5%, 0);
+  }
+}
+
+.hero-motion-0 {
+  animation: kenBurnsZoomIn 10s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.hero-motion-1 {
+  animation: kenBurnsPanRight 10s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.hero-motion-2 {
+  animation: kenBurnsSlowRise 10s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.hero-motion-paused {
+  animation-play-state: paused !important;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-motion-0,
+  .hero-motion-1,
+  .hero-motion-2,
+  .animate-fade-in-up {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}

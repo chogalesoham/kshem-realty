@@ -1,0 +1,6 @@
+{
+  "name": "KSHEM REALTY",
+  "description": "Luxury corporate real estate website for KSHEM REALTY — Happiness | Peace | Safety | Salvation. Explore our flagship 8-building residential complex in Kasheli, Thane-Bhiwandi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
