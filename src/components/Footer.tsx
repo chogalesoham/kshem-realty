@@ -49,10 +49,10 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Corporate Office Contact */}
+          {/* Head Office Contact */}
           <div className="md:col-span-4">
             <h3 className="font-display text-sm font-bold tracking-[0.14em] text-[#DFB54B]">
-              CORPORATE OFFICE
+              HEAD OFFICE
             </h3>
             <div className="mt-4 space-y-3 text-sm leading-relaxed">
               <div className="flex items-start gap-2.5">
@@ -76,7 +76,7 @@ export function Footer() {
         <div className="mt-12 border-t border-white/10 pt-8 text-xs leading-relaxed text-slate-400">
           <p>
             <strong className="text-slate-300">Disclaimer:</strong>{' '}
-            All architectural renders, photographs, floor plans, specifications, and amenities displayed on this website are indicative and subject to modification by the developer or competent authorities without prior notice. Prospective buyers are requested to verify official approvals, registration details, sanctioned plans, and current terms directly at the KSHEM REALTY corporate office prior to making any booking decision.
+            All architectural renders, photographs, floor plans, specifications, and amenities displayed on this website are indicative and subject to modification by the developer or competent authorities without prior notice. Prospective buyers are requested to verify official approvals, registration details, sanctioned plans, and current terms directly at the KSHEM REALTY head office prior to making any booking decision.
           </p>
           <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-slate-300">

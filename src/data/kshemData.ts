@@ -459,9 +459,9 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     id: 'handover-08',
     category: 'families',
     src: '/assets/processed/handovers/handover-08.jpg',
-    alt: 'Family receiving welcome kit with KSHEM REALTY branded folder at corporate office',
+    alt: 'Family receiving welcome kit with KSHEM REALTY branded folder at head office',
     title: 'Welcome Kit Celebration',
-    subtitle: 'KSHEM REALTY Corporate Office · Naupada, Thane',
+    subtitle: 'KSHEM REALTY Head Office · Naupada, Thane',
     orientation: 'landscape',
   },
   {
@@ -585,17 +585,8 @@ export const METRO_LINE_5_STATIONS = [
 ];
 
 export const MAP_LOCATIONS = {
-  site: {
-    label: 'Project Site (Kasheli)',
-    title: 'KSHEM REALTY Project Site',
-    address: 'Behind Datta Mandir, Near Kasheli Toll Naka, Kasheli, Thane–Bhiwandi 421302',
-    embedUrl:
-      'https://maps.google.com/maps?q=Datta+Mandir,+Kasheli,+Bhiwandi,+Thane+421302&t=&z=15&ie=UTF8&iwloc=&output=embed',
-    directionsUrl:
-      'https://www.google.com/maps/search/?api=1&query=Datta+Mandir+Kasheli+Bhiwandi+Thane+421302',
-  },
   office: {
-    label: 'Corporate Office (Thane W)',
+    label: 'Head Office (Thane W)',
     title: 'KSHEM REALTY Head Office',
     address: '2nd Floor, Saraswati Niwas, Opp. Malhaar Cinema, Gokhale Road, Naupada, Thane (W)',
     embedUrl:

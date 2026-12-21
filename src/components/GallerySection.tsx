@@ -54,7 +54,7 @@ export function GallerySection() {
             </h2>
             <div className="mt-4 h-[3px] w-14 bg-[#C99A2E]" aria-hidden="true" />
             <p className="mt-4 text-base text-slate-600">
-              Authentic moments captured with KSHEM REALTY homebuyers at the Joint Sub-Registrar Office and our Thane corporate office, alongside actual architectural elevations of the complex.
+              Authentic moments captured with KSHEM REALTY homebuyers at the Joint Sub-Registrar Office and our Thane head office, alongside actual architectural elevations of the complex.
             </p>
           </div>
 
