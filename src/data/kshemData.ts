@@ -209,6 +209,7 @@ export interface ExternalAmenity {
   id: string;
   title: string;
   description: string;
+  imageSrc: string;
   icon:
     | 'car'
     | 'trees'
@@ -228,6 +229,7 @@ export const EXTERNAL_AMENITIES: ExternalAmenity[] = [
     title: 'Personal Parking',
     description:
       'Every resident gets their designated parking space, ensuring hassle-free parking.',
+    imageSrc: '/assets/processed/building-elevation-2.jpg',
     icon: 'car',
   },
   {
@@ -235,6 +237,7 @@ export const EXTERNAL_AMENITIES: ExternalAmenity[] = [
     title: 'Society Garden',
     description:
       'Reconnect with nature in beautifully landscaped gardens, perfect for leisurely walks.',
+    imageSrc: '/src/assets/images/kshem_amenities_courtyard_1797846349750.jpg',
     icon: 'trees',
   },
   {
@@ -242,6 +245,7 @@ export const EXTERNAL_AMENITIES: ExternalAmenity[] = [
     title: 'Security Guard',
     description:
       '24/7 security personnel ensuring a safe and secure environment.',
+    imageSrc: '/src/assets/images/kshem_hero_complex_aerial_1797846350097.jpg',
     icon: 'shield',
   },
   {
@@ -249,6 +253,7 @@ export const EXTERNAL_AMENITIES: ExternalAmenity[] = [
     title: 'Terrace Shades',
     description:
       'Enjoy serene views from your terrace, protected from sun and rain.',
+    imageSrc: '/src/assets/images/kshem_hero_golden_hour_1797846348325.jpg',
     icon: 'sun-shade',
   },
   {
@@ -256,6 +261,7 @@ export const EXTERNAL_AMENITIES: ExternalAmenity[] = [
     title: 'Wall Compound',
     description:
       'Secure boundary wall surrounding the project, offering complete privacy.',
+    imageSrc: '/assets/processed/building-elevation-1.jpg',
     icon: 'wall',
   },
   {
@@ -263,6 +269,7 @@ export const EXTERNAL_AMENITIES: ExternalAmenity[] = [
     title: 'Society Temple',
     description:
       'Well-maintained temple within the premises for peace and spirituality.',
+    imageSrc: '/src/assets/images/kshem_amenities_courtyard_1797846349750.jpg',
     icon: 'temple',
   },
   {
@@ -270,6 +277,7 @@ export const EXTERNAL_AMENITIES: ExternalAmenity[] = [
     title: 'Security Cameras',
     description:
       'State-of-the-art surveillance cameras keeping a watchful eye on the community.',
+    imageSrc: '/src/assets/images/kshem_hero_complex_aerial_1797846350097.jpg',
     icon: 'camera',
   },
   {
@@ -277,6 +285,7 @@ export const EXTERNAL_AMENITIES: ExternalAmenity[] = [
     title: 'Solar Panels',
     description:
       'Sustainable solar energy panels contributing to a greener planet.',
+    imageSrc: '/src/assets/images/kshem_hero_complex_aerial_1797846350097.jpg',
     icon: 'solar',
   },
   {
@@ -284,6 +293,7 @@ export const EXTERNAL_AMENITIES: ExternalAmenity[] = [
     title: 'Lift in all Buildings',
     description:
       'Modern elevators installed in every building for effortless convenience.',
+    imageSrc: '/src/assets/images/kshem_hero_golden_hour_1797846348325.jpg',
     icon: 'lift',
   },
   {
@@ -291,6 +301,7 @@ export const EXTERNAL_AMENITIES: ExternalAmenity[] = [
     title: 'Jogging Area',
     description:
       'Dedicated jogging tracks to maintain an active, healthy lifestyle.',
+    imageSrc: '/src/assets/images/kshem_amenities_courtyard_1797846349750.jpg',
     icon: 'jogging',
   },
 ];
@@ -593,3 +604,43 @@ export const MAP_LOCATIONS = {
       'https://www.google.com/maps/search/?api=1&query=Malhaar+Cinema+Gokhale+Road+Naupada+Thane+West',
   },
 } as const;
+
+export interface FaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export const FAQ_ITEMS: FaqItem[] = [
+  {
+    id: 'configurations',
+    question: 'What apartment configurations are available at KSHEM REALTY?',
+    answer:
+      'We offer thoughtfully planned Studio / 1 RK (398 sq.ft built-up), 1 BHK (550 to 621 sq.ft built-up across Types A–D), and 2 BHK (728 and 763 sq.ft built-up across Types A–B) residences in our 8-building gated community.',
+  },
+  {
+    id: 'location-connectivity',
+    question: 'Where is the KSHEM REALTY project located and how is connectivity?',
+    answer:
+      'Our residential enclave is situated behind Datta Mandir, near Kasheli Toll Naka in Kasheli, Thane–Bhiwandi (421302). It offers direct access to the Mumbai–Nashik Highway, frequent N.M.M.T. and T.M.T. buses, and the upcoming Metro Line-5 (Thane–Bhiwandi–Kalyan) with Kasheli and Balkum Naka stations nearby.',
+  },
+  {
+    id: 'home-loan',
+    question: 'Is a home loan facility available for buyers?',
+    answer:
+      'Yes. Up to 80% home loan facility is available—allowing families to pay 20% initially and the remaining balance on possession. Our team assists you throughout the loan and documentation process.',
+  },
+  {
+    id: 'registrations',
+    question: 'How transparent is the property registration process?',
+    answer:
+      'KSHEM REALTY has completed 300+ bookings and over 100 official property registrations at the Joint Sub-Registrar Office, Thane–Bhiwandi, with dedicated end-to-end documentation support.',
+  },
+  {
+    id: 'amenities-specs',
+    question: 'What lifestyle amenities and flat specifications are included?',
+    answer:
+      'The gated campus includes personal designated parking, elevators in all buildings, a landscaped society garden, jogging track, society temple, solar panels, terrace shades, compound wall, 24/7 security guards, and CCTV cameras. Inside each home, you get 24"×24" vitrified flooring, a granite kitchen platform with stainless steel sink, concealed copper wiring, and branded sanitary fittings.',
+  },
+  
+];

@@ -24,7 +24,7 @@ import {
 } from '../data/kshemData';
 
 function ExternalIcon({ icon }: { icon: ExternalAmenity['icon'] }) {
-  const cls = 'h-6 w-6 text-[#0C6E81] transition-colors group-hover:text-[#C99A2E]';
+  const cls = 'h-6 w-6 text-[#0C6E81] transition-colors duration-300 group-hover:text-[#071526]';
   switch (icon) {
     case 'car':
       return <Car className={cls} />;
@@ -89,21 +89,37 @@ export function AmenitiesSection() {
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5">
             {EXTERNAL_AMENITIES.map((amenity) => (
               <div
                 key={amenity.id}
-                className="group border-t border-slate-200 pt-6 transition-colors hover:border-[#C99A2E]"
+                className="group relative overflow-hidden rounded-2xl border border-slate-200/85 bg-[#F6F8FA]/70 p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#C99A2E] hover:shadow-xl"
               >
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-sm bg-[#F6F8FA] transition-colors group-hover:bg-[#FAF3E0]">
-                  <ExternalIcon icon={amenity.icon} />
+                {/* Hover-revealed related image with dark contrast scrim */}
+                <img
+                  src={amenity.imageSrc}
+                  alt=""
+                  aria-hidden="true"
+                  loading="lazy"
+                  referrerPolicy="no-referrer"
+                  className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover opacity-0 transition-all duration-500 ease-out group-hover:scale-100 group-hover:opacity-100"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#071526]/92 via-[#0B1F3A]/80 to-[#0B1F3A]/65 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                />
+
+                <div className="relative z-10">
+                  <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-slate-200/80 bg-white shadow-2xs transition-colors duration-300 group-hover:border-[#C99A2E] group-hover:bg-[#DFB54B]">
+                    <ExternalIcon icon={amenity.icon} />
+                  </div>
+                  <h3 className="font-display text-lg font-bold text-[#0B1F3A] transition-colors duration-300 group-hover:text-white">
+                    {amenity.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 transition-colors duration-300 group-hover:text-slate-200">
+                    {amenity.description}
+                  </p>
                 </div>
-                <h3 className="font-display text-lg font-bold text-[#0B1F3A]">
-                  {amenity.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                  {amenity.description}
-                </p>
               </div>
             ))}
           </div>
@@ -130,7 +146,7 @@ export function AmenitiesSection() {
               </p>
             </div>
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-sm border border-white/15">
+              <div className="overflow-hidden rounded-2xl border border-white/15 shadow-lg">
                 <img
                   src="/src/assets/images/kshem_interior_living_1797846349040.jpg"
                   alt="Sample interior living room with 24x24 vitrified flooring and anodized aluminum French sliding doors"
@@ -145,7 +161,7 @@ export function AmenitiesSection() {
             {INTERNAL_SPECS.map((spec) => (
               <div
                 key={spec.id}
-                className="flex flex-col rounded-sm border border-white/12 bg-[#122B4D]/70 p-6 transition-colors hover:border-[#C99A2E]/60"
+                className="flex flex-col rounded-2xl border border-white/12 bg-[#122B4D]/70 p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#C99A2E]/60"
               >
                 <div className="flex items-center gap-3 border-b border-white/10 pb-4">
                   <InternalIcon icon={spec.icon} />

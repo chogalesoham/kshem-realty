@@ -53,9 +53,9 @@ export function HeroSection({
           );
         })}
 
-        {/* Measured corporate dark scrim ensuring WCAG AA contrast across every frame */}
-        <div className="absolute inset-0 z-20 bg-gradient-to-r from-[#071526]/90 via-[#0B1F3A]/68 to-[#071526]/38" />
-        <div className="absolute inset-0 z-20 bg-gradient-to-t from-[#071526]/85 via-transparent to-[#071526]/30" />
+        {/* Lightened corporate scrims so architectural imagery shines through while preserving text contrast */}
+        <div className="absolute inset-0 z-20 bg-gradient-to-r from-[#071526]/72 via-[#0B1F3A]/42 to-[#071526]/12" />
+        <div className="absolute inset-0 z-20 bg-gradient-to-t from-[#071526]/58 via-transparent to-[#071526]/18" />
       </div>
 
       {/* Hero foreground content */}
@@ -83,19 +83,19 @@ export function HeroSection({
             <button
               type="button"
               onClick={onScheduleVisit}
-              className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-sm bg-[#C99A2E] px-7 py-3 text-sm font-bold text-[#071526] shadow-sm transition-colors duration-200 hover:bg-[#DFB54B] whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1F3A]"
+              className="group inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full bg-gradient-to-r from-[#C99A2E] via-[#DFB54B] to-[#C99A2E] px-8 py-3.5 text-sm font-bold tracking-wide text-[#071526] shadow-[0_12px_28px_-6px_rgba(201,154,46,0.5)] transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_32px_-6px_rgba(223,181,75,0.65)] active:translate-y-0 active:scale-[0.98] whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#0B1F3A]"
             >
-              <Calendar className="h-4 w-4 shrink-0" />
+              <Calendar className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:scale-110" />
               Schedule a Site Visit
             </button>
 
             <button
               type="button"
               onClick={onExploreProject}
-              className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-sm border border-white/40 bg-white/10 px-7 py-3 text-sm font-semibold text-white backdrop-blur-xs transition-colors duration-200 hover:border-white hover:bg-white hover:text-[#0B1F3A] whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB54B]"
+              className="group inline-flex min-h-[52px] items-center justify-center gap-2.5 rounded-full border border-white/45 bg-white/10 px-8 py-3.5 text-sm font-semibold tracking-wide text-white backdrop-blur-sm shadow-[0_8px_20px_-6px_rgba(0,0,0,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#0B1F3A] active:translate-y-0 active:scale-[0.98] whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB54B]"
             >
               Explore Project
-              <ArrowRight className="h-4 w-4 shrink-0" />
+              <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
             </button>
           </div>
         </div>
@@ -134,7 +134,7 @@ export function HeroSection({
               type="button"
               onClick={() => setIsPlaying((prev) => !prev)}
               aria-label={isPlaying ? 'Pause background reel' : 'Play background reel'}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-sm border border-white/25 text-white/85 transition-colors hover:border-white hover:bg-white/15 hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB54B]"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/25 text-white/85 transition-colors hover:border-white hover:bg-white/15 hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#DFB54B]"
             >
               {isPlaying ? (
                 <Pause className="h-3.5 w-3.5" />

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, Maximize2, X } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import {
   CONFIGURATIONS,
   type ConfigCategory,
@@ -21,7 +21,6 @@ export function ConfigurationsSection({
   onEnquireConfig,
 }: ConfigurationsSectionProps) {
   const [activeTab, setActiveTab] = useState<ConfigCategory>('all');
-  const [showFloorPlan, setShowFloorPlan] = useState(false);
 
   const visibleConfigs: FlatConfiguration[] =
     activeTab === 'all'
@@ -54,7 +53,7 @@ export function ConfigurationsSection({
           <div
             role="tablist"
             aria-label="Filter apartment configurations"
-            className="inline-flex flex-wrap items-center gap-1 rounded-sm bg-white p-1 border border-slate-200 self-start lg:self-end"
+            className="inline-flex flex-wrap items-center gap-1 rounded-full bg-white p-1.5 border border-slate-200 self-start lg:self-end"
           >
             {FILTER_TABS.map((tab) => {
               const selected = activeTab === tab.id;
@@ -65,7 +64,7 @@ export function ConfigurationsSection({
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`rounded-sm px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99A2E] ${
+                  className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer sm:text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99A2E] ${
                     selected
                       ? 'bg-[#0B1F3A] text-white'
                       : 'text-slate-600 hover:text-[#0B1F3A] hover:bg-slate-50'
@@ -83,7 +82,7 @@ export function ConfigurationsSection({
           {visibleConfigs.map((config) => (
             <article
               key={config.id}
-              className="group flex flex-col justify-between rounded-sm border border-slate-200 bg-white p-6 transition-all duration-200 hover:border-[#C99A2E] hover:shadow-md"
+              className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#C99A2E] hover:shadow-lg"
             >
               <div>
                 <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4">
@@ -135,104 +134,16 @@ export function ConfigurationsSection({
                 <button
                   type="button"
                   onClick={() => onEnquireConfig(config.name)}
-                  className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-sm bg-[#0B1F3A] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#C99A2E] hover:text-[#071526] whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99A2E] focus-visible:ring-offset-2"
+                  className="group/btn inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0B1F3A] to-[#17365F] px-5 py-2.5 text-sm font-semibold text-white shadow-[0_8px_18px_-6px_rgba(11,31,58,0.35)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#C99A2E] hover:to-[#DFB54B] hover:text-[#071526] hover:shadow-[0_10px_22px_-6px_rgba(201,154,46,0.45)] active:translate-y-0 active:scale-[0.98] whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99A2E] focus-visible:ring-offset-2"
                 >
                   Request Price Sheet
-                  <ArrowRight className="h-4 w-4 shrink-0" />
+                  <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover/btn:translate-x-1" />
                 </button>
               </div>
             </article>
           ))}
         </div>
-
-        {/* Clean Price-Free Typical Floor Plan Callout */}
-        <div className="mt-12 grid grid-cols-1 items-center gap-8 rounded-sm border border-slate-200 bg-white p-6 sm:p-8 lg:grid-cols-12">
-          <div className="lg:col-span-5">
-            <p className="text-xs font-semibold tracking-[0.18em] text-[#0C6E81]">
-              ARCHITECTURAL LAYOUT
-            </p>
-            <h3 className="mt-2 font-display text-2xl font-bold text-[#0B1F3A]">
-              Typical Floor Plan (2nd to 4th Floor)
-            </h3>
-            <p className="mt-3 text-sm leading-relaxed text-slate-600">
-              Inspect the actual corridor spacing, lift placement, ventilation shafts, and room dimensions from our official building plan. Designed with a wide 5&apos; corridor and elevator access serving every residence wing.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={() => setShowFloorPlan(true)}
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[#0B1F3A] px-5 py-2.5 text-sm font-semibold text-[#0B1F3A] transition-colors hover:bg-[#0B1F3A] hover:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99A2E]"
-              >
-                <Maximize2 className="h-4 w-4" />
-                Expand Floor Plan
-              </button>
-              <button
-                type="button"
-                onClick={() => onEnquireConfig('Full Floor Plan & Brochure')}
-                className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#0C6E81] hover:text-[#0B1F3A] cursor-pointer"
-              >
-                Enquire Now
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => setShowFloorPlan(true)}
-            aria-label="Open full-size typical floor plan"
-            className="group relative overflow-hidden rounded-sm border border-slate-200 bg-slate-50 lg:col-span-7 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99A2E]"
-          >
-            <img
-              src="/assets/processed/typical-floor-plan-clean.jpg"
-              alt="Typical floor plan showing 1 BHK A, 1 BHK C, lift, staircase, and 5 foot wide corridor"
-              className="aspect-[16/9] w-full object-contain bg-white p-2 transition-transform duration-300 group-hover:scale-[1.02]"
-              referrerPolicy="no-referrer"
-            />
-          </button>
-        </div>
       </div>
-
-      {/* Floor Plan Lightbox Modal */}
-      {showFloorPlan && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Typical floor plan detailed view"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#071526]/90 p-4 backdrop-blur-xs"
-          onClick={() => setShowFloorPlan(false)}
-        >
-          <div
-            className="relative max-h-[92vh] w-full max-w-5xl overflow-auto rounded-sm bg-white p-4 sm:p-6 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mb-4 flex items-center justify-between gap-4 border-b border-slate-200 pb-3">
-              <div>
-                <h3 className="font-display text-lg font-bold text-[#0B1F3A]">
-                  Typical Floor Plan — 2nd to 4th Floor
-                </h3>
-                <p className="text-xs text-slate-500">
-                  Actual architectural layout · Lift 5&apos;×6&apos; · 5&apos; wide corridor
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setShowFloorPlan(false)}
-                aria-label="Close floor plan modal"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-sm border border-slate-200 text-[#0B1F3A] hover:bg-slate-100 cursor-pointer"
-              >
-                <X className="h-5 w-5" />
-              </button>
-            </div>
-            <img
-              src="/assets/processed/typical-floor-plan-clean.jpg"
-              alt="Full-size typical building floor plan showing room dimensions and unit numbers"
-              className="w-full h-auto object-contain"
-              referrerPolicy="no-referrer"
-            />
-          </div>
-        </div>
-      )}
     </section>
   );
 }

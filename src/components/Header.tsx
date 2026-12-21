@@ -85,7 +85,7 @@ export function Header({ onScheduleVisit }: HeaderProps) {
           <button
             type="button"
             onClick={onScheduleVisit}
-            className="inline-flex items-center justify-center rounded-sm bg-[#0B1F3A] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#C99A2E] hover:text-[#071526] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99A2E] focus-visible:ring-offset-2"
+            className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-[#0B1F3A] to-[#17365F] px-6 py-2.5 text-sm font-semibold text-white shadow-[0_8px_18px_-6px_rgba(11,31,58,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#C99A2E] hover:to-[#DFB54B] hover:text-[#071526] hover:shadow-[0_10px_22px_-6px_rgba(201,154,46,0.45)] active:translate-y-0 active:scale-[0.98] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99A2E] focus-visible:ring-offset-2"
           >
             Schedule Visit
           </button>
@@ -124,7 +124,7 @@ export function Header({ onScheduleVisit }: HeaderProps) {
               setMobileOpen(false);
               onScheduleVisit();
             }}
-            className="mt-4 flex min-h-[46px] w-full items-center justify-center rounded-sm bg-[#0B1F3A] px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#C99A2E] hover:text-[#071526] cursor-pointer"
+            className="mt-4 flex min-h-[46px] w-full items-center justify-center rounded-full bg-gradient-to-r from-[#0B1F3A] to-[#17365F] px-5 py-3 text-sm font-semibold text-white shadow-md transition-all duration-200 hover:from-[#C99A2E] hover:to-[#DFB54B] hover:text-[#071526] cursor-pointer"
           >
             Schedule a Site Visit
           </button>

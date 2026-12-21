@@ -35,8 +35,8 @@ export function ConnectivityContactSection({
   const [formData, setFormData] = useState<EnquiryFormData>({
     name: '',
     phone: '',
+    email: '',
     configuration: selectedConfig || '1 BHK (Type A)',
-    preferredTime: 'Morning (10 AM – 1 PM)',
     message: '',
   });
   const [errors, setErrors] = useState<
@@ -67,89 +67,69 @@ export function ConnectivityContactSection({
 
   return (
     <div id="contact">
-      {/* Connectivity & Brochure Location Plan */}
+      {/* Connectivity Section */}
       <section className="bg-[#F6F8FA] py-20 lg:py-24 border-t border-slate-200/80">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
-          <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-6">
-              <p className="text-xs font-semibold tracking-[0.2em] text-[#0C6E81]">
-                LOCATION & CONNECTIVITY
-              </p>
-              <h2
-                className="mt-3 font-display text-3xl font-bold tracking-tight text-[#0B1F3A] sm:text-4xl"
-                style={{ textWrap: 'balance' }}
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-[0.2em] text-[#0C6E81]">
+              LOCATION & CONNECTIVITY
+            </p>
+            <h2
+              className="mt-3 font-display text-3xl font-bold tracking-tight text-[#0B1F3A] sm:text-4xl"
+              style={{ textWrap: 'balance' }}
+            >
+              Connected to Thane, Bhiwandi & Beyond
+            </h2>
+            <div className="mt-4 h-[3px] w-14 bg-[#C99A2E]" aria-hidden="true" />
+            <p className="mt-4 text-base text-slate-600">
+              Situated at KSHEM REALTY, behind Datta Mandir near Kasheli Toll Naka—giving residents effortless road, bus, and upcoming Metro Line-5 connectivity.
+            </p>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {CONNECTIVITY_POINTS.map((point) => (
+              <div
+                key={point.title}
+                className="rounded-2xl border border-slate-200/85 bg-white p-5 shadow-xs transition-all duration-200 hover:border-[#C99A2E]/75 hover:shadow-md"
               >
-                Connected to Thane, Bhiwandi & Beyond
-              </h2>
-              <div className="mt-4 h-[3px] w-14 bg-[#C99A2E]" aria-hidden="true" />
-              <p className="mt-4 text-base text-slate-600">
-                Situated at KSHEM REALTY, behind Datta Mandir near Kasheli Toll Naka—giving residents effortless road, bus, and upcoming Metro Line-5 connectivity.
-              </p>
-
-              <div className="mt-8 grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
-                {CONNECTIVITY_POINTS.map((point) => (
-                  <div
-                    key={point.title}
-                    className="border-t border-slate-200 pt-4"
-                  >
-                    <h3 className="font-display text-sm font-bold text-[#0B1F3A]">
-                      {point.title}
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
-                      {point.detail}
-                    </p>
-                  </div>
-                ))}
+                <h3 className="font-display text-sm font-bold text-[#0B1F3A]">
+                  {point.title}
+                </h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  {point.detail}
+                </p>
               </div>
+            ))}
+          </div>
 
-              {/* Clean Upcoming Metro Line-5 Corridor Strip */}
-              <div className="mt-8 rounded-sm border border-slate-200 bg-white p-5">
-                <div className="flex items-center gap-2 text-sm font-bold text-[#0B1F3A]">
-                  <TrainFront className="h-4 w-4 text-[#0C6E81]" />
-                  <span>Upcoming Metro Line-5 (Thane – Bhiwandi – Kalyan)</span>
-                </div>
-                <div className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1.5 text-xs leading-relaxed text-slate-600">
-                  {METRO_LINE_5_STATIONS.map((station, i) => {
-                    const isKey = station === 'Kasheli' || station === 'Balkum Naka' || station === 'Kapurbawdi';
-                    return (
-                      <span key={station} className="inline-flex items-center gap-1.5 whitespace-nowrap">
-                        <span
-                          className={
-                            isKey
-                              ? 'font-bold text-[#0C6E81]'
-                              : 'text-slate-600'
-                          }
-                        >
-                          {station}
-                        </span>
-                        {i < METRO_LINE_5_STATIONS.length - 1 && (
-                          <span className="text-slate-300" aria-hidden="true">
-                            →
-                          </span>
-                        )}
-                      </span>
-                    );
-                  })}
-                </div>
-              </div>
+          {/* Clean Upcoming Metro Line-5 Corridor Strip */}
+          <div className="mt-8 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs">
+            <div className="flex items-center gap-2 text-sm font-bold text-[#0B1F3A]">
+              <TrainFront className="h-4 w-4 text-[#0C6E81]" />
+              <span>Upcoming Metro Line-5 (Thane – Bhiwandi – Kalyan)</span>
             </div>
-
-            {/* Official Brochure Location Plan Map */}
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-sm border border-slate-200 bg-white shadow-sm">
-                <img
-                  src="/assets/processed/location-plan-map.jpg"
-                  alt="Official brochure location map showing Mumbai-Nashik Highway, Kasheli Toll Naka, Datta Mandir, Balkum Naka, and Thane Station Road"
-                  className="aspect-[4/3] w-full object-cover"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 px-5 py-3.5 text-xs text-slate-600">
-                  <span className="font-semibold text-[#0B1F3A]">
-                    Official Project Location Plan
+            <div className="mt-3 flex flex-wrap items-center gap-x-1.5 gap-y-1.5 text-xs leading-relaxed text-slate-600">
+              {METRO_LINE_5_STATIONS.map((station, i) => {
+                const isKey = station === 'Kasheli' || station === 'Balkum Naka' || station === 'Kapurbawdi';
+                return (
+                  <span key={station} className="inline-flex items-center gap-1.5 whitespace-nowrap">
+                    <span
+                      className={
+                        isKey
+                          ? 'font-bold text-[#0C6E81]'
+                          : 'text-slate-600'
+                      }
+                    >
+                      {station}
+                    </span>
+                    {i < METRO_LINE_5_STATIONS.length - 1 && (
+                      <span className="text-slate-300" aria-hidden="true">
+                        →
+                      </span>
+                    )}
                   </span>
-                  <span>Near Kasheli Toll Naka · Behind Datta Mandir</span>
-                </div>
-              </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -178,7 +158,7 @@ export function ConnectivityContactSection({
               {submittedData ? (
                 <div
                   role="status"
-                  className="mt-8 rounded-sm border border-[#0C6E81]/30 bg-[#E6F3F6]/60 p-6"
+                  className="mt-8 rounded-2xl border border-[#0C6E81]/30 bg-[#E6F3F6]/60 p-6"
                 >
                   <div className="flex items-start gap-3">
                     <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-[#0C6E81]" />
@@ -198,14 +178,14 @@ export function ConnectivityContactSection({
                       href={buildWhatsAppEnquiryUrl(submittedData)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm bg-[#1E8E4E] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#17703D]"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#1E8E4E] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#17703D]"
                     >
                       <MessageCircle className="h-4 w-4" />
                       Send on WhatsApp
                     </a>
                     <a
                       href={buildMailtoEnquiryUrl(submittedData)}
-                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-sm border border-[#0B1F3A] bg-white px-5 py-2.5 text-sm font-semibold text-[#0B1F3A] transition-colors hover:bg-[#0B1F3A] hover:text-white"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-[#0B1F3A] bg-white px-5 py-2.5 text-sm font-semibold text-[#0B1F3A] transition-colors hover:bg-[#0B1F3A] hover:text-white"
                     >
                       <Mail className="h-4 w-4" />
                       Send via Email
@@ -243,7 +223,7 @@ export function ConnectivityContactSection({
                         if (errors.name) setErrors((p) => ({ ...p, name: undefined }));
                       }}
                       placeholder="Enter your full name"
-                      className={`mt-1.5 w-full rounded-sm border bg-white px-4 py-3 text-sm text-[#0B1F3A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C99A2E] ${
+                      className={`mt-1.5 w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#0B1F3A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C99A2E] ${
                         errors.name ? 'border-red-500' : 'border-slate-300'
                       }`}
                     />
@@ -273,7 +253,7 @@ export function ConnectivityContactSection({
                           if (errors.phone) setErrors((p) => ({ ...p, phone: undefined }));
                         }}
                         placeholder="+91 98XXX XXXXX"
-                        className={`mt-1.5 w-full rounded-sm border bg-white px-4 py-3 text-sm text-[#0B1F3A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C99A2E] ${
+                        className={`mt-1.5 w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#0B1F3A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C99A2E] ${
                           errors.phone ? 'border-red-500' : 'border-slate-300'
                         }`}
                       />
@@ -304,7 +284,7 @@ export function ConnectivityContactSection({
                             setErrors((p) => ({ ...p, configuration: undefined }));
                           }
                         }}
-                        className="mt-1.5 w-full rounded-sm border border-slate-300 bg-white px-3.5 py-3 text-sm text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C99A2E]"
+                        className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C99A2E]"
                       >
                         <option value="General Project Enquiry">
                           General Project Enquiry
@@ -323,34 +303,35 @@ export function ConnectivityContactSection({
 
                   <div>
                     <label
-                      htmlFor="enquiry-time"
+                      htmlFor="enquiry-email"
                       className="block text-sm font-semibold text-[#0B1F3A]"
                     >
-                      Preferred Visit Slot
+                      Email Address
                     </label>
-                    <select
-                      id="enquiry-time"
-                      name="preferredTime"
-                      value={formData.preferredTime}
-                      onChange={(e) =>
+                    <input
+                      id="enquiry-email"
+                      name="email"
+                      type="email"
+                      value={formData.email}
+                      onChange={(e) => {
                         setFormData((p) => ({
                           ...p,
-                          preferredTime: e.target.value,
-                        }))
-                      }
-                      className="mt-1.5 w-full rounded-sm border border-slate-300 bg-white px-3.5 py-3 text-sm text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C99A2E]"
-                    >
-                      <option value="Morning (10 AM – 1 PM)">
-                        Morning (10 AM – 1 PM)
-                      </option>
-                      <option value="Afternoon (1 PM – 4 PM)">
-                        Afternoon (1 PM – 4 PM)
-                      </option>
-                      <option value="Evening (4 PM – 7 PM)">
-                        Evening (4 PM – 7 PM)
-                      </option>
-                      <option value="Callback Only">Callback Only</option>
-                    </select>
+                          email: e.target.value,
+                        }));
+                        if (errors.email) {
+                          setErrors((p) => ({ ...p, email: undefined }));
+                        }
+                      }}
+                      placeholder="you@example.com"
+                      className={`mt-1.5 w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#0B1F3A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C99A2E] ${
+                        errors.email ? 'border-red-500' : 'border-slate-300'
+                      }`}
+                    />
+                    {errors.email && (
+                      <p className="mt-1 text-xs font-medium text-red-600">
+                        {errors.email}
+                      </p>
+                    )}
                   </div>
 
                   <div>
@@ -369,13 +350,13 @@ export function ConnectivityContactSection({
                         setFormData((p) => ({ ...p, message: e.target.value }))
                       }
                       placeholder="Any questions regarding building availability, home loans, or directions..."
-                      className="mt-1.5 w-full rounded-sm border border-slate-300 bg-white px-4 py-3 text-sm text-[#0B1F3A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C99A2E]"
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-[#0B1F3A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C99A2E]"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="inline-flex min-h-[50px] w-full items-center justify-center rounded-sm bg-[#0B1F3A] px-7 py-3 text-sm font-bold text-white transition-colors hover:bg-[#C99A2E] hover:text-[#071526] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99A2E] focus-visible:ring-offset-2"
+                    className="inline-flex min-h-[52px] w-full items-center justify-center rounded-full bg-gradient-to-r from-[#0B1F3A] to-[#17365F] px-7 py-3 text-sm font-bold tracking-wide text-white shadow-[0_10px_24px_-6px_rgba(11,31,58,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#C99A2E] hover:to-[#DFB54B] hover:text-[#071526] hover:shadow-[0_12px_26px_-6px_rgba(201,154,46,0.45)] active:translate-y-0 active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99A2E] focus-visible:ring-offset-2"
                   >
                     Submit Enquiry & Request Price Sheet
                   </button>
@@ -386,7 +367,7 @@ export function ConnectivityContactSection({
             {/* Right: Corporate Office Info & Interactive Google Map */}
             <div className="flex flex-col justify-between gap-6 lg:col-span-6">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="rounded-sm border border-slate-200 bg-[#F6F8FA] p-5">
+                <div className="rounded-2xl border border-slate-200/90 bg-[#F6F8FA] p-5">
                   <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#0C6E81]">
                     <MapPin className="h-4 w-4" />
                     CORPORATE OFFICE
@@ -396,7 +377,7 @@ export function ConnectivityContactSection({
                   </p>
                 </div>
 
-                <div className="rounded-sm border border-slate-200 bg-[#F6F8FA] p-5">
+                <div className="rounded-2xl border border-slate-200/90 bg-[#F6F8FA] p-5">
                   <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#0C6E81]">
                     <Phone className="h-4 w-4" />
                     PHONE & WHATSAPP
@@ -417,8 +398,8 @@ export function ConnectivityContactSection({
               </div>
 
               {/* Interactive Google Maps Toggle */}
-              <div className="flex flex-1 flex-col overflow-hidden rounded-sm border border-slate-200 bg-white">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-[#F6F8FA] p-2">
+              <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 bg-[#F6F8FA] p-2.5">
                   <div
                     role="tablist"
                     aria-label="Switch Google Map location"
@@ -434,7 +415,7 @@ export function ConnectivityContactSection({
                           role="tab"
                           aria-selected={selected}
                           onClick={() => setMapTab(key)}
-                          className={`rounded-sm px-3.5 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
+                          className={`rounded-full px-4 py-2 text-xs font-semibold transition-colors whitespace-nowrap cursor-pointer ${
                             selected
                               ? 'bg-[#0B1F3A] text-white'
                               : 'text-slate-600 hover:bg-white hover:text-[#0B1F3A]'

@@ -49,13 +49,13 @@ export function OverviewSection({ onRequestPriceSheet }: OverviewSectionProps) {
               <button
                 type="button"
                 onClick={() => onRequestPriceSheet('General Project Enquiry')}
-                className="inline-flex min-h-[46px] items-center justify-center rounded-sm bg-[#0B1F3A] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#C99A2E] hover:text-[#071526] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99A2E] focus-visible:ring-offset-2"
+                className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-gradient-to-r from-[#0B1F3A] to-[#17365F] px-7 py-3 text-sm font-semibold text-white shadow-[0_10px_22px_-6px_rgba(11,31,58,0.4)] transition-all duration-300 hover:-translate-y-0.5 hover:from-[#C99A2E] hover:to-[#DFB54B] hover:text-[#071526] hover:shadow-[0_12px_24px_-6px_rgba(201,154,46,0.45)] active:translate-y-0 active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99A2E] focus-visible:ring-offset-2"
               >
                 Request Price Sheet
               </button>
               <a
                 href="#contact"
-                className="inline-flex min-h-[46px] items-center gap-2 text-sm font-semibold text-[#0B1F3A] underline decoration-[#C99A2E] decoration-2 underline-offset-6 transition-colors hover:text-[#0C6E81]"
+                className="inline-flex min-h-[48px] items-center gap-2 rounded-full border border-slate-200 bg-[#F6F8FA] px-5 py-3 text-sm font-semibold text-[#0B1F3A] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#C99A2E]/60 hover:bg-[#FAF3E0] hover:text-[#0B1F3A]"
               >
                 <MapPin className="h-4 w-4 text-[#C99A2E]" />
                 View Site Location
@@ -65,35 +65,35 @@ export function OverviewSection({ onRequestPriceSheet }: OverviewSectionProps) {
 
           {/* Right visual composition combining enhanced elevation & real brochure stilt render */}
           <div className="flex flex-col gap-5 lg:col-span-6">
-            <div className="relative overflow-hidden rounded-sm bg-slate-100 shadow-md">
+            <div className="relative overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-2.5 shadow-sm">
               <img
                 src="/src/assets/images/kshem_amenities_courtyard_1797846349750.jpg"
                 alt="KSHEM REALTY residential buildings framing the landscaped society garden and temple"
-                className="aspect-[4/3] w-full object-cover"
+                className="aspect-[4/3] w-full rounded-xl object-cover"
                 referrerPolicy="no-referrer"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-5">
-              <div className="overflow-hidden rounded-sm bg-slate-100 border border-slate-200">
+              <div className="overflow-hidden rounded-2xl bg-white border border-slate-200/90 p-2 shadow-xs">
                 <img
                   src="/assets/processed/building-elevation-1.jpg"
                   alt="Official brochure elevation view of KSHEM REALTY residential wing"
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-[16/10] w-full rounded-xl object-cover"
                   referrerPolicy="no-referrer"
                 />
-                <p className="px-3.5 py-2.5 text-xs font-medium text-slate-600">
+                <p className="px-2 pt-2.5 pb-1 text-xs font-medium text-slate-600">
                   Actual Brochure Elevation · View A
                 </p>
               </div>
-              <div className="overflow-hidden rounded-sm bg-slate-100 border border-slate-200">
+              <div className="overflow-hidden rounded-2xl bg-white border border-slate-200/90 p-2 shadow-xs">
                 <img
                   src="/assets/processed/building-elevation-2.jpg"
                   alt="Official brochure elevation view highlighting stilt parking bays"
-                  className="aspect-[16/10] w-full object-cover"
+                  className="aspect-[16/10] w-full rounded-xl object-cover"
                   referrerPolicy="no-referrer"
                 />
-                <p className="px-3.5 py-2.5 text-xs font-medium text-slate-600">
+                <p className="px-2 pt-2.5 pb-1 text-xs font-medium text-slate-600">
                   Stilt Parking Wing Elevation
                 </p>
               </div>

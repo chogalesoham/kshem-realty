@@ -3,6 +3,7 @@ import { AmenitiesSection } from './components/AmenitiesSection';
 import { ConfigurationsSection } from './components/ConfigurationsSection';
 import { ConnectivityContactSection } from './components/ConnectivityContactSection';
 import { CursorFollower } from './components/CursorFollower';
+import { FaqSection } from './components/FaqSection';
 import { Footer } from './components/Footer';
 import { GallerySection } from './components/GallerySection';
 import { Header } from './components/Header';
@@ -52,6 +53,7 @@ export default function App() {
         <ConfigurationsSection onEnquireConfig={handleEnquireConfig} />
         <AmenitiesSection />
         <GallerySection />
+        <FaqSection onScheduleVisit={handleScheduleVisit} />
         <ConnectivityContactSection selectedConfig={selectedConfig} />
       </main>
 

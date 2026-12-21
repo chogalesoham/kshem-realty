@@ -27,13 +27,14 @@ test('validateEnquiry rejects empty name and invalid phone numbers', () => {
   const res = validateEnquiry({
     name: 'A',
     phone: '12345',
+    email: 'invalid-email',
     configuration: '',
-    preferredTime: '',
     message: '',
   });
   assert.equal(res.valid, false);
   assert.ok(res.errors.name);
   assert.ok(res.errors.phone);
+  assert.ok(res.errors.email);
   assert.ok(res.errors.configuration);
 });
 
@@ -41,8 +42,8 @@ test('validateEnquiry accepts valid Indian mobile inquiry', () => {
   const res = validateEnquiry({
     name: 'Rohan Patil',
     phone: '+91 98201 55443',
+    email: 'rohan@example.com',
     configuration: '1 BHK (Type C)',
-    preferredTime: 'Weekend Morning',
     message: 'Interested in visiting Wing A.',
   });
   assert.equal(res.valid, true);
@@ -53,8 +54,8 @@ test('buildWhatsAppEnquiryUrl points to official KSHEM REALTY number with encode
   const url = buildWhatsAppEnquiryUrl({
     name: 'Meera Joshi',
     phone: '9820011223',
+    email: 'meera@example.com',
     configuration: '2 BHK (Type B)',
-    preferredTime: 'Evening',
     message: 'Please share the price sheet.',
   });
   assert.ok(url.startsWith(`https://wa.me/${BRAND.whatsappNumber}?text=`));
@@ -66,8 +67,8 @@ test('buildMailtoEnquiryUrl formats subject and body cleanly', () => {
   const url = buildMailtoEnquiryUrl({
     name: 'Amit Deshmukh',
     phone: '9819911223',
+    email: '',
     configuration: 'Studio Flat / 1 RK',
-    preferredTime: 'Weekday',
     message: '',
   });
   assert.ok(url.startsWith(`mailto:${BRAND.email}?subject=`));

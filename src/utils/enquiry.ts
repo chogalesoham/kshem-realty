@@ -3,8 +3,8 @@ import { BRAND } from '../data/kshemData';
 export interface EnquiryFormData {
   name: string;
   phone: string;
+  email: string;
   configuration: string;
-  preferredTime: string;
   message: string;
 }
 
@@ -28,6 +28,7 @@ export function validateEnquiry(data: EnquiryFormData): EnquiryValidationResult 
   const errors: Partial<Record<keyof EnquiryFormData, string>> = {};
   const trimmedName = data.name.trim();
   const normalizedPhone = normalizeIndianPhone(data.phone);
+  const trimmedEmail = data.email.trim();
 
   if (trimmedName.length < 2) {
     errors.name = 'Please enter your full name.';
@@ -35,6 +36,10 @@ export function validateEnquiry(data: EnquiryFormData): EnquiryValidationResult 
 
   if (!/^[6-9]\d{9}$/.test(normalizedPhone)) {
     errors.phone = 'Please enter a valid 10-digit Indian mobile number.';
+  }
+
+  if (trimmedEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+    errors.email = 'Please enter a valid email address.';
   }
 
   if (!data.configuration.trim()) {
@@ -58,8 +63,8 @@ export function buildWhatsAppEnquiryUrl(data: EnquiryFormData): string {
     `Preferred Configuration: ${data.configuration}`,
   ];
 
-  if (data.preferredTime.trim()) {
-    lines.push(`Preferred Time: ${data.preferredTime.trim()}`);
+  if (data.email.trim()) {
+    lines.push(`Email: ${data.email.trim()}`);
   }
 
   if (data.message.trim()) {
@@ -80,7 +85,7 @@ export function buildMailtoEnquiryUrl(data: EnquiryFormData): string {
       `Name: ${data.name.trim()}`,
       `Phone: +91 ${phone}`,
       `Preferred Configuration: ${data.configuration}`,
-      data.preferredTime ? `Preferred Visit Time: ${data.preferredTime}` : '',
+      data.email.trim() ? `Email: ${data.email.trim()}` : '',
       data.message ? `Message: ${data.message.trim()}` : '',
     ]
       .filter(Boolean)

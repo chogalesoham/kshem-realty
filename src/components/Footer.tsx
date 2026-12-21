@@ -6,6 +6,7 @@ const QUICK_LINKS = [
   { href: '#configurations', label: 'Configurations' },
   { href: '#amenities', label: 'Amenities & Specs' },
   { href: '#gallery', label: 'Happy Families & Gallery' },
+  { href: '#faq', label: 'FAQs' },
   { href: '#contact', label: 'Schedule a Site Visit' },
 ];
 
@@ -16,7 +17,7 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* Official Brand Column */}
           <div className="md:col-span-5">
-            <div className="inline-block rounded-sm bg-white px-4 py-3">
+            <div className="inline-block rounded-2xl bg-white px-4 py-3">
               <img
                 src={BRAND.logoSrc}
                 alt="KSHEM REALTY official logo"
@@ -71,11 +72,11 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Legal / RERA Disclaimer */}
+        {/* Legal Disclaimer */}
         <div className="mt-12 border-t border-white/10 pt-8 text-xs leading-relaxed text-slate-400">
           <p>
-            <strong className="text-slate-300">Disclaimer & RERA Notice:</strong>{' '}
-            All architectural renders, photographs, floor plans, specifications, and amenities displayed on this website are indicative and subject to modification by the developer or competent authorities without prior notice. Prospective buyers are requested to verify official approvals, RERA registration details, sanctioned plans, and current terms directly at the KSHEM REALTY corporate office prior to making any booking decision.
+            <strong className="text-slate-300">Disclaimer:</strong>{' '}
+            All architectural renders, photographs, floor plans, specifications, and amenities displayed on this website are indicative and subject to modification by the developer or competent authorities without prior notice. Prospective buyers are requested to verify official approvals, registration details, sanctioned plans, and current terms directly at the KSHEM REALTY corporate office prior to making any booking decision.
           </p>
           <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-slate-300">
