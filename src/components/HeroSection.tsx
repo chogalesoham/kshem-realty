@@ -28,7 +28,7 @@ export function HeroSection({
     <section
       id="top"
       aria-label="KSHEM REALTY flagship project showcase"
-      className="relative flex min-h-[92vh] w-full items-center overflow-hidden bg-[#071526] pt-[76px]"
+      className="relative flex min-h-[92vh] w-full items-center overflow-hidden bg-[#071526] pt-[96px]"
     >
       {/* Seamless auto-playing architectural reel (compositor transform + opacity crossfade) */}
       <div className="absolute inset-0 overflow-hidden" aria-hidden="true">

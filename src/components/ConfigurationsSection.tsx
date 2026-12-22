@@ -1,10 +1,11 @@
-import { useState } from 'react';
-import { ArrowRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { ArrowRight, Maximize2, X } from 'lucide-react';
 import {
   CONFIGURATIONS,
   type ConfigCategory,
   type FlatConfiguration,
 } from '../data/kshemData';
+import { FloorPlanDiagram } from './FloorPlanDiagram';
 
 interface ConfigurationsSectionProps {
   onEnquireConfig: (configName: string) => void;
@@ -21,11 +22,22 @@ export function ConfigurationsSection({
   onEnquireConfig,
 }: ConfigurationsSectionProps) {
   const [activeTab, setActiveTab] = useState<ConfigCategory>('all');
+  const [expandedConfig, setExpandedConfig] =
+    useState<FlatConfiguration | null>(null);
 
   const visibleConfigs: FlatConfiguration[] =
     activeTab === 'all'
       ? CONFIGURATIONS
       : CONFIGURATIONS.filter((c) => c.category === activeTab);
+
+  useEffect(() => {
+    if (!expandedConfig) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setExpandedConfig(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [expandedConfig]);
 
   return (
     <section
@@ -46,7 +58,7 @@ export function ConfigurationsSection({
               Thoughtfully Planned Homes for Every Family
             </h2>
             <p className="mt-3 text-base text-slate-600">
-              Explore built-up and carpet areas across our Studio, 1 BHK, and 2 BHK residences. Request our latest official price sheet directly from the sales desk.
+              Explore 2D floor layouts, built-up areas, and carpet areas across our Studio, 1 BHK, and 2 BHK residences. Request our latest official price sheet directly from the sales desk.
             </p>
           </div>
 
@@ -96,13 +108,35 @@ export function ConfigurationsSection({
                   </div>
                   <div className="text-right shrink-0">
                     <div className="font-display text-xl font-bold tabular-nums text-[#0B1F3A]">
-                      {config.builtUpAreaSqFt} <span className="text-xs font-medium text-slate-500">sq.ft</span>
+                      {config.builtUpAreaSqFt}{' '}
+                      <span className="text-xs font-medium text-slate-500">
+                        sq.ft
+                      </span>
                     </div>
                     <p className="text-[11px] font-medium text-slate-500">
                       Built-Up Area
                     </p>
                   </div>
                 </div>
+
+                {/* Clean Architectural 2D Floor Plan Preview */}
+                <button
+                  type="button"
+                  onClick={() => setExpandedConfig(config)}
+                  aria-label={`Expand ${config.name} floor plan`}
+                  className="group/plan relative mt-4 w-full overflow-hidden rounded-xl border border-slate-200/80 bg-[#F8FAFC] p-3 transition-colors hover:border-[#C99A2E]/70 hover:bg-[#FAF6EC]/60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99A2E]"
+                >
+                  <div className="aspect-[16/10] w-full">
+                    <FloorPlanDiagram configId={config.id} compact />
+                  </div>
+                  <div className="mt-2 flex items-center justify-between text-[11px] font-semibold text-slate-500">
+                    <span>2D Architectural Layout</span>
+                    <span className="inline-flex items-center gap-1 text-[#0C6E81] transition-colors group-hover/plan:text-[#0B1F3A]">
+                      <Maximize2 className="h-3 w-3" />
+                      Expand
+                    </span>
+                  </div>
+                </button>
 
                 <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
                   {config.carpetAreaSqFt && (
@@ -116,16 +150,19 @@ export function ConfigurationsSection({
                   <span>{config.wingNote}</span>
                 </div>
 
-                <ul className="mt-5 space-y-2 text-sm text-slate-600">
+                <ul className="mt-4 space-y-2 text-sm text-slate-600">
                   {config.highlights.map((h) => (
                     <li key={h} className="flex items-start gap-2">
-                      <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#C99A2E]" aria-hidden="true" />
+                      <span
+                        className="mt-2 h-1 w-1 shrink-0 rounded-full bg-[#C99A2E]"
+                        aria-hidden="true"
+                      />
                       <span>{h}</span>
                     </li>
                   ))}
                 </ul>
 
-                <p className="mt-5 border-t border-slate-100 pt-3.5 text-xs leading-relaxed text-slate-500">
+                <p className="mt-4 border-t border-slate-100 pt-3.5 text-xs leading-relaxed text-slate-500">
                   {config.rooms.join('  ·  ')}
                 </p>
               </div>
@@ -144,6 +181,73 @@ export function ConfigurationsSection({
           ))}
         </div>
       </div>
+
+      {/* Interactive Floor Plan Lightbox Modal */}
+      {expandedConfig && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${expandedConfig.name} architectural floor plan`}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#071526]/90 p-4 backdrop-blur-xs"
+          onClick={() => setExpandedConfig(null)}
+        >
+          <div
+            className="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-slate-200 bg-white p-5 shadow-2xl sm:p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-4">
+              <div>
+                <p className="text-xs font-semibold tracking-[0.16em] text-[#0C6E81]">
+                  {expandedConfig.subtitle.toUpperCase()}
+                </p>
+                <h3 className="mt-1 font-display text-2xl font-bold text-[#0B1F3A]">
+                  {expandedConfig.name}
+                </h3>
+                <p className="mt-1 text-xs text-slate-500">
+                  Built-Up: {expandedConfig.builtUpAreaSqFt} sq.ft
+                  {expandedConfig.carpetAreaSqFt
+                    ? ` · Carpet: ${expandedConfig.carpetAreaSqFt} sq.ft`
+                    : ''}{' '}
+                  · {expandedConfig.wingNote}
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setExpandedConfig(null)}
+                aria-label="Close floor plan modal"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 text-[#0B1F3A] hover:bg-slate-100 cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="mt-5 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 sm:p-6">
+              <div className="aspect-[16/10] w-full">
+                <FloorPlanDiagram configId={expandedConfig.id} />
+              </div>
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+              <p className="text-xs text-slate-600">
+                <strong className="text-[#0B1F3A]">Rooms:</strong>{' '}
+                {expandedConfig.rooms.join(' · ')}
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  const name = expandedConfig.name;
+                  setExpandedConfig(null);
+                  onEnquireConfig(name);
+                }}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0B1F3A] to-[#17365F] px-6 py-2.5 text-sm font-semibold text-white shadow-md transition-all hover:from-[#C99A2E] hover:to-[#DFB54B] hover:text-[#071526] cursor-pointer"
+              >
+                Request Price Sheet
+                <ArrowRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
