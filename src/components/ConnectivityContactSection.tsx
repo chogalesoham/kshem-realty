@@ -336,19 +336,34 @@ export function ConnectivityContactSection({
                       htmlFor="enquiry-message"
                       className="block text-sm font-semibold text-[#0B1F3A]"
                     >
-                      Message
+                      Message / Question
                     </label>
-                    <textarea
+                    <select
                       id="enquiry-message"
                       name="message"
-                      rows={3}
                       value={formData.message}
                       onChange={(e) =>
                         setFormData((p) => ({ ...p, message: e.target.value }))
                       }
-                      placeholder="Any questions regarding building availability, home loans, or directions..."
-                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm text-[#0B1F3A] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#C99A2E]"
-                    />
+                      className="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm text-[#0B1F3A] focus:outline-none focus:ring-2 focus:ring-[#C99A2E]"
+                    >
+                      <option value="">Select a question (optional)</option>
+                      <option value="Please share the official price sheet and payment schedule.">
+                        1. Please share the official price sheet and payment schedule.
+                      </option>
+                      <option value="Which flats and floors are currently available?">
+                        2. Which flats and floors are currently available?
+                      </option>
+                      <option value="How does the 80% home loan and 20% down payment process work?">
+                        3. How does the 80% home loan and 20% down payment process work?
+                      </option>
+                      <option value="I would like to schedule a site visit and see the sample flat.">
+                        4. I would like to schedule a site visit and see the sample flat.
+                      </option>
+                      <option value="Can you share possession timeline and Sub-Registrar registration details?">
+                        5. Can you share possession timeline and Sub-Registrar registration details?
+                      </option>
+                    </select>
                   </div>
 
                   <button
