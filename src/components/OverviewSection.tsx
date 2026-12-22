@@ -8,7 +8,7 @@ const HIGHLIGHTS = [
   '8-building gated residential community with secure boundary wall',
   'Prime gated residential neighbourhood by KSHEM REALTY in Kasheli, Thane–Bhiwandi',
   '80% home loan facility available — pay 20% now & rest on possession',
-  'Over 100 completed property registrations at the Sub-Registrar office',
+  'Over 300 completed property registrations at the Sub-Registrar office',
 ];
 
 export function OverviewSection({ onRequestPriceSheet }: OverviewSectionProps) {

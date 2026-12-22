@@ -64,14 +64,14 @@ export const MILESTONES: MilestoneStat[] = [
   },
   {
     id: 'bookings',
-    value: 300,
+    value: 700,
     suffix: '+',
     label: 'Bookings Done',
     detail: 'Trusted by growing Thane families',
   },
   {
     id: 'registrations',
-    value: 100,
+    value: 300,
     suffix: '+',
     label: 'Registrations Completed',
     detail: 'Transparent Sub-Registrar handovers',
@@ -625,7 +625,7 @@ export const FAQ_ITEMS: FaqItem[] = [
     id: 'registrations',
     question: 'How transparent is the property registration process?',
     answer:
-      'KSHEM REALTY has completed 300+ bookings and over 100 official property registrations at the Joint Sub-Registrar Office, Thane–Bhiwandi, with dedicated end-to-end documentation support.',
+      'KSHEM REALTY has completed 700+ bookings and over 300 official property registrations at the Joint Sub-Registrar Office, Thane–Bhiwandi, with dedicated end-to-end documentation support.',
   },
   {
     id: 'amenities-specs',
