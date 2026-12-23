@@ -24,24 +24,24 @@ export interface HeroSlide {
 
 export const HERO_SLIDES: HeroSlide[] = [
   {
-    id: 'golden-elevation',
-    src: '/src/assets/images/kshem_hero_golden_hour_1797846348325.jpg',
-    alt: 'KSHEM REALTY flagship residential building facade in golden hour light',
-    caption: 'Flagship Residential Elevation',
-    motionClass: 'hero-motion-0',
-  },
-  {
     id: 'twilight-enclave',
     src: '/src/assets/images/kshem_hero_complex_aerial_1797846350097.jpg',
     alt: 'Gated 8-building residential complex around landscaped central garden at twilight',
     caption: '8-Building Gated Enclave',
+    motionClass: 'hero-motion-0',
+  },
+  {
+    id: 'kshem-banner-1',
+    src: '/assets/processed/hero-banner-1.jpg',
+    alt: 'KSHEM REALTY residential building facade at dusk from official project banner',
+    caption: 'Modern Residential Facade',
     motionClass: 'hero-motion-1',
   },
   {
-    id: 'courtyard-temple',
-    src: '/src/assets/images/kshem_amenities_courtyard_1797846349750.jpg',
-    alt: 'Society garden, jogging pathway, and serene temple courtyard at KSHEM REALTY',
-    caption: 'Garden, Jogging Track & Society Temple',
+    id: 'kshem-banner-3',
+    src: '/assets/processed/hero-banner-3.jpg',
+    alt: 'KSHEM REALTY gated complex elevation with compound wall and landscaped frontage',
+    caption: 'Gated Complex & Compound',
     motionClass: 'hero-motion-2',
   },
 ];
@@ -95,6 +95,7 @@ export interface FlatConfiguration {
   builtUpAreaSqFt: number;
   carpetAreaSqFt?: number;
   wingNote: string;
+  floorPlanImage: string;
   highlights: string[];
   rooms: string[];
 }
@@ -108,6 +109,7 @@ export const CONFIGURATIONS: FlatConfiguration[] = [
     builtUpAreaSqFt: 398,
     carpetAreaSqFt: 265,
     wingNote: 'Compact efficient layout · 2nd to 4th Floor',
+    floorPlanImage: '/assets/processed/floorplan-3d-1rk.jpg',
     highlights: [
       'Living & dining area with 24"×24" vitrified tiles',
       'Granite kitchen platform with stainless steel sink',
@@ -122,6 +124,7 @@ export const CONFIGURATIONS: FlatConfiguration[] = [
     subtitle: 'Balanced Family Home',
     builtUpAreaSqFt: 550,
     wingNote: 'Bright sunlit orientation · Lift access',
+    floorPlanImage: '/assets/processed/floorplan-3d-1bhk.jpg',
     highlights: [
       'Well-proportioned bedroom and living/dining space',
       'Anodized aluminum French sliding windows',
@@ -137,6 +140,7 @@ export const CONFIGURATIONS: FlatConfiguration[] = [
     builtUpAreaSqFt: 579,
     carpetAreaSqFt: 386,
     wingNote: 'Cross-ventilated plan · 2nd to 4th Floor',
+    floorPlanImage: '/assets/processed/floorplan-3d-1bhk.jpg',
     highlights: [
       'Dedicated kitchen bay with Aqua Guard point',
       '9\' × 13\'7" living and dining zone',
@@ -152,6 +156,7 @@ export const CONFIGURATIONS: FlatConfiguration[] = [
     builtUpAreaSqFt: 606,
     carpetAreaSqFt: 404,
     wingNote: '5\' wide corridor access · Wing Layout',
+    floorPlanImage: '/assets/processed/floorplan-3d-1bhk.jpg',
     highlights: [
       'Expansive 9\' × 14\' living & dining hall',
       '9\' × 12\'3" quiet bedroom with privacy',
@@ -167,6 +172,7 @@ export const CONFIGURATIONS: FlatConfiguration[] = [
     builtUpAreaSqFt: 621,
     carpetAreaSqFt: 414,
     wingNote: 'Utility alcove included · Wing Layout',
+    floorPlanImage: '/assets/processed/floorplan-3d-1bhk.jpg',
     highlights: [
       'Dedicated utility space adjoining kitchen',
       'Tinted glass sliding balcony doors',
@@ -181,6 +187,7 @@ export const CONFIGURATIONS: FlatConfiguration[] = [
     subtitle: 'Thoughtful Family Suite',
     builtUpAreaSqFt: 728,
     wingNote: 'Ideal for growing households · Lift access',
+    floorPlanImage: '/assets/processed/floorplan-3d-2bhk.jpg',
     highlights: [
       'Two comfortable bedrooms with natural light',
       'Separate study alcove for work or learning',
@@ -196,6 +203,7 @@ export const CONFIGURATIONS: FlatConfiguration[] = [
     builtUpAreaSqFt: 763,
     carpetAreaSqFt: 508,
     wingNote: 'Largest residence in the complex',
+    floorPlanImage: '/assets/processed/floorplan-3d-2bhk.jpg',
     highlights: [
       'Expansive 763 sq. ft. built-up corner layout',
       '8\'4" × 10\'2" dedicated study / second room',

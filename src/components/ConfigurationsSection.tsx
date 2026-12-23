@@ -5,7 +5,6 @@ import {
   type ConfigCategory,
   type FlatConfiguration,
 } from '../data/kshemData';
-import { FloorPlanDiagram } from './FloorPlanDiagram';
 
 interface ConfigurationsSectionProps {
   onEnquireConfig: (configName: string) => void;
@@ -119,18 +118,24 @@ export function ConfigurationsSection({
                   </div>
                 </div>
 
-                {/* Clean Architectural 2D Floor Plan Preview */}
+                {/* Clean 3D Architectural Floor Plan Preview */}
                 <button
                   type="button"
                   onClick={() => setExpandedConfig(config)}
-                  aria-label={`Expand ${config.name} floor plan`}
-                  className="group/plan relative mt-4 w-full overflow-hidden rounded-xl border border-slate-200/80 bg-[#F8FAFC] p-3 transition-colors hover:border-[#C99A2E]/70 hover:bg-[#FAF6EC]/60 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99A2E]"
+                  aria-label={`Expand ${config.name} 3D floor plan`}
+                  className="group/plan relative mt-4 w-full overflow-hidden rounded-xl border border-slate-200/80 bg-[#EDEDED] p-2 transition-colors hover:border-[#C99A2E]/70 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C99A2E]"
                 >
-                  <div className="aspect-[16/10] w-full">
-                    <FloorPlanDiagram configId={config.id} compact />
+                  <div className="aspect-square w-full overflow-hidden rounded-lg bg-[#EDEDED]">
+                    <img
+                      src={config.floorPlanImage}
+                      alt={`${config.name} 3D architectural floor plan`}
+                      loading="lazy"
+                      referrerPolicy="no-referrer"
+                      className="h-full w-full object-contain transition-transform duration-500 group-hover/plan:scale-[1.03]"
+                    />
                   </div>
-                  <div className="mt-2 flex items-center justify-between text-[11px] font-semibold text-slate-500">
-                    <span>2D Architectural Layout</span>
+                  <div className="mt-2 flex items-center justify-between px-1 text-[11px] font-semibold text-slate-600">
+                    <span>3D Architectural Layout</span>
                     <span className="inline-flex items-center gap-1 text-[#0C6E81] transition-colors group-hover/plan:text-[#0B1F3A]">
                       <Maximize2 className="h-3 w-3" />
                       Expand
@@ -221,10 +226,12 @@ export function ConfigurationsSection({
               </button>
             </div>
 
-            <div className="mt-5 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 sm:p-6">
-              <div className="aspect-[16/10] w-full">
-                <FloorPlanDiagram configId={expandedConfig.id} />
-              </div>
+            <div className="mt-5 overflow-hidden rounded-2xl border border-slate-200 bg-[#EDEDED] p-3 sm:p-4">
+              <img
+                src={expandedConfig.floorPlanImage}
+                alt={`${expandedConfig.name} 3D architectural floor plan`}
+                className="mx-auto max-h-[58vh] w-auto max-w-full rounded-xl object-contain"
+              />
             </div>
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
